@@ -1,0 +1,23 @@
+include: 
+  - ./proxy.yaml
+services:
+  
+  web:
+    image: cr.yandex/crp7prs5m1opj743tlvb/netology:0.0.5
+    networks:
+        backend:
+          ipv4_address : 172.20.0.5
+    ports:
+      - "5000:5000"
+    restart: always
+    env_file: .env_python
+  db:
+    image: mysql:8
+    networks:
+        backend:
+          ipv4_address : 172.20.0.10
+    ports:
+      - "3306:3306"
+      - "33060:33060"
+    env_file: .env
+    restart: always

@@ -1,0 +1,10 @@
+haproxy/
+nginx/
+.git/
+Dockerfile
+Dockerfile.python
+LICENSE
+proxy.yaml
+README.md
+*.pdf
+.env
